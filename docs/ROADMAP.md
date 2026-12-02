@@ -5,11 +5,10 @@ _The order open issues get picked up in. Each issue holds its own detail;
 
 ## Next
 
-1. [#31](https://github.com/eric-hunt/agent-skills/issues/31) — find project documents in a pkgdown layout, across set-foundation, review-boundary and plan-next; blocked on [nebiolabs/nebundle#30](https://github.com/nebiolabs/nebundle/issues/30), [nebiolabs/nebundle#33](https://github.com/nebiolabs/nebundle/issues/33) and [nebiolabs/pickr#136](https://github.com/nebiolabs/pickr/issues/136)
-2. [#32](https://github.com/eric-hunt/agent-skills/issues/32) — plan-next: a `Shelved` heading, so the roadmap lists every open issue
+1. [#32](https://github.com/eric-hunt/agent-skills/issues/32) — plan-next: a `Shelved` heading, so the roadmap lists every open issue
    - with [#34](https://github.com/eric-hunt/agent-skills/issues/34) — say how to format each roadmap line; both rewrite Step 5's template
-3. [#30](https://github.com/eric-hunt/agent-skills/issues/30) — creating-echo-picklists: the 384LDV Plus is 525-only, and the 650's 384LDV is a different plate
-4. [#19](https://github.com/eric-hunt/agent-skills/issues/19) — review-boundary: a script for the opening inventory
+2. [#30](https://github.com/eric-hunt/agent-skills/issues/30) — creating-echo-picklists: the 384LDV Plus is 525-only, and the 650's 384LDV is a different plate
+3. [#19](https://github.com/eric-hunt/agent-skills/issues/19) — review-boundary: a script for the opening inventory
    - with [#20](https://github.com/eric-hunt/agent-skills/issues/20) — trial running review-boundary in a forked context
 
 ## Open questions
