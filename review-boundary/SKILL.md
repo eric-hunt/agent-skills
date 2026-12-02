@@ -3,7 +3,7 @@ name: review-boundary
 description: Read-only review of a completed phase of work before it merges — inventory the decisions made without asking, find where the design acquired tension, and hand back a short report to discuss. Scales from a routine drift check to putting the architecture document itself on the table. Use at the end of a phase or refactor, before opening a PR, when asked to be critical of a design, or when asked to review what a stretch of work decided rather than what it changed. Produces a report, committed on the branch and removed before the merge, and changes nothing it reviews. Pairs with set-foundation, which lays down the tiered rules this review checks against, and plan-next, which acts on the roadmap findings at the start of the next phase.
 metadata:
   author: Eric Hunt
-  version: "1.6"
+  version: "1.7"
   summary: Read-only review at a phase boundary - what was decided without asking, and where the design strained
 license: MIT
 ---
@@ -95,16 +95,21 @@ the last merge commit. If it is not obvious, ask.
 **Do not assume the file names:**
 
 ```bash
-ls AGENTS.md CLAUDE.md README* CONTRIBUTING* 2>/dev/null
-ls docs/ doc/ adr/ docs/adr/ rfcs/ design/ 2>/dev/null
+ls AGENTS.md CLAUDE.md .claude/CLAUDE.md README* CONTRIBUTING* 2>/dev/null
+ls docs/ doc/ adr/ docs/adr/ rfcs/ design/ pkgdown/assets/ 2>/dev/null
 ```
+
+A project with a `pkgdown/` directory keeps its documents in
+`pkgdown/assets/`, because pkgdown builds its site into `docs/`, and may keep
+its agent file at `.claude/CLAUDE.md`. Its `docs/` holds the built site and
+review reports, nothing to review against.
 
 You are looking for **the intent documents** (architecture notes, ADRs, the
 agent instruction file), **the rules** (prohibitions, standing invariants —
 tiered `foundational` / `in question` / `contract` if the project uses
 `set-foundation`), **where defects and future work live** — the issue
-tracker (`gh issue list --state all`), or `docs/DEFECTS.md` and
-`docs/ROADMAP.md` where there is none — and **the public surface**:
+tracker (`gh issue list --state all`), or `DEFECTS.md` and `ROADMAP.md`
+where there is none — and **the public surface**:
 
 | Project shape | Diff this |
 | --- | --- |
@@ -115,6 +120,10 @@ tracker (`gh issue list --state all`), or `docs/DEFECTS.md` and
 | Rust crate | `pub` items, `lib.rs` |
 | Service | route table, OpenAPI/proto schema, migrations |
 | CLI | subcommands, flags, config keys |
+
+Intent and contract material also lives in the reference that ships with the
+code — roxygen in `R/` and `man/`, docstrings, API docs. Read it alongside the
+documents, for 2a and 2f.
 
 With no intent document, compare the code against the README, docstrings and
 commit messages, and note the absence as a finding.
@@ -274,6 +283,13 @@ wc -l <intent docs>
 - **A rule in the wrong document.** A past-tense sentence that would still
   change someone's behaviour tomorrow — "we moved X out; do not move it back",
   in a changelog or a roadmap's shipped list — is a rule filed as history.
+  So is anything filed for the wrong reader. A name, string or table shape a
+  caller types — a condition class, a unit string, a contract's columns —
+  that lives only in a repository document describes the trunk, not the
+  release installed: it belongs in shipped reference (a help topic, a
+  docstring). Reasoning about internals inside a help topic puts developer
+  notes in front of every user: it belongs in a document. Name the move, or
+  the split where one document has both readers.
 - **A rule stated twice.** The likeliest copies are in the agent file, and in
   the tier definitions. Two copies of a rule will disagree; report the second.
 - **Dead pointers and orphans.** A pointer to something absent, or a document

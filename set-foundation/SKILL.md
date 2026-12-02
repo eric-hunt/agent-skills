@@ -3,7 +3,7 @@ name: set-foundation
 description: Lay down a project's groundwork documents — the architecture notes, invariants, and contracts — and mark each rule as foundational, in question, or a loose contract. Works on a new project before there is code, and on a running one by recovering the architecture the code already implements and putting it to the user. Use when starting a project, when a project has no architecture document, when the existing documents are not trusted, or when asked what this project's actual rules are. Runs as a conversation; writes documents only once the user has agreed to them. Pairs with review-boundary, which checks each phase of work against the tiers this lays down, and plan-next, which keeps the roadmap this sets up in step with the tracker.
 metadata:
   author: Eric Hunt
-  version: "1.7"
+  version: "1.8"
   summary: Lays a project's groundwork documents and tiers each rule foundational, in question, or contract
 license: MIT
 ---
@@ -50,8 +50,8 @@ Every rule gets exactly one:
 
 ```bash
 git log --oneline | wc -l
-ls AGENTS.md CLAUDE.md README* 2>/dev/null
-ls docs/ doc/ adr/ design/ 2>/dev/null
+ls AGENTS.md CLAUDE.md .claude/CLAUDE.md README* 2>/dev/null
+ls docs/ doc/ adr/ design/ pkgdown/assets/ 2>/dev/null
 ```
 
 - **Greenfield** — little or no code. Mode A.
@@ -92,7 +92,10 @@ git log --format='%s' | sed 's/:.*//' | sort | uniq -c | sort -rn | head -20
 ```
 
 Then read the public surface and the tests. A rule with a test that goes red
-is a rule the project means; a rule only in a comment is a preference.
+is a rule the project means; a rule only in a comment is a preference. Read
+the reference that ships with the code too — R's roxygen in `R/` and `man/`,
+docstrings, API docs: a contract a caller relies on is often written down only
+there.
 
 ### B2. Find the gap in both directions
 
@@ -145,13 +148,28 @@ Ask the user to **correct**, not to author. Flag:
 
 Only after the user has been through the list. Prefer existing files.
 
+**Where the documents are.** `ARCHITECTURE.md`, `ROADMAP.md`, `DEFECTS.md`
+and the topic documents beside them live in `docs/` — or in `pkgdown/assets/`
+when the project has a `pkgdown/` directory, because pkgdown builds its site
+into `docs/`. Below, `<docs>` is whichever applies; write there. A review
+report stays in `docs/` either way. The agent file is `AGENTS.md` or
+`CLAUDE.md` at the root, or `.claude/CLAUDE.md`, where a pkgdown project keeps
+it off the site.
+
+```bash
+docs=docs; [ -d pkgdown ] && docs=pkgdown/assets
+```
+
+A project that adds `pkgdown/` later moves its documents, and the pointer
+lines, with it.
+
 ### Start with three
 
 | Document | Answers | Tiered? |
 | --- | --- | --- |
 | `README.md` | What is this, and how do I use it? | No |
-| `docs/ARCHITECTURE.md` | Why is it built this way, and how firmly? | **Yes** |
-| `AGENTS.md` / `CLAUDE.md` | How do I work in this repo? | No |
+| `<docs>/ARCHITECTURE.md` | Why is it built this way, and how firmly? | **Yes** |
+| `AGENTS.md` / `CLAUDE.md` (`.claude/CLAUDE.md` with pkgdown) | How do I work in this repo? | No |
 
 The agent file *points at* the architecture document; it never restates a
 rule. Two copies of a rule will disagree.
@@ -161,14 +179,41 @@ rule. Two copies of a rule will disagree.
 | Signal | Split out to | Because |
 | --- | --- | --- |
 | Defects and future work — a section most PRs touch while the rest sits still | the issue tracker; see *Where defects and future work live* | Churn: if defects live in the rules document, `git log` on it stops saying when the architecture changed |
-| A procedure followed during one activity | `docs/TESTING.md`, `docs/RELEASING.md` | Procedures are followed start to finish; rules are checked one at a time |
-| Facts about something the project does not control — an external API, a vendor spec, unit conversion | one document per source, named for it (`docs/UNITS.md`) | A fact is verified against its source, never tiered |
-| How the pieces fit — the classes or modules, and why that shape | `docs/COMPOSITION.md` | Read when learning or picking the project back up, not when checking a rule |
-| Tooling or environment | `docs/DEV-SETUP.md` | Read once at setup |
+| A procedure followed during one activity | `<docs>/TESTING.md`, `<docs>/RELEASING.md` | Procedures are followed start to finish; rules are checked one at a time |
+| Facts about something the project does not control — an external API, a vendor spec, unit conversion | one document per source, named for it (`<docs>/UNITS.md`) | A fact is verified against its source, never tiered |
+| How the pieces fit — the classes or modules, and why that shape | `<docs>/COMPOSITION.md` — a vignette in an R package with pkgdown | Read when learning or picking the project back up, not when checking a rule |
+| Tooling or environment | `<docs>/DEV-SETUP.md` | Read once at setup |
 | A document past roughly 300 lines | whichever fits | Past that, people grep rather than read |
 
 Do not create a document to hold the history of the rules. Git is that
 document.
+
+### Who reads it decides what it is
+
+Before writing a document, or keeping one you recovered, ask who reads it and
+for what:
+
+- **A name, string or table shape a caller types in their own code** — a
+  condition or error class, a unit string, a contract's required columns — is
+  reference that ships with the code: a help topic (roxygen, in R), a
+  docstring, the API docs. A copy kept only in the repository describes the
+  trunk, not the release the caller installed, and can name what their
+  version lacks.
+- **Prose a reader learns the project from**, walking through code that runs,
+  is a vignette or tutorial, where the project has them.
+- **How the project is built and maintained, or what its dependencies do** —
+  the architecture, the roadmap, notes on testing or a vendor's format,
+  verified facts — is a document in `<docs>`.
+
+In an R package with pkgdown, the three land as roxygen help topics in `man/`,
+which become the site's reference index; vignettes in `vignettes/`, which
+become its articles; and documents in `pkgdown/assets/`, which pkgdown copies
+to the site unrendered, out of the reference index and away from the caller.
+
+**A document with two readers is split**: the caller's vocabulary goes to the
+help topic, and the reasoning stays a document. The unit strings in
+`UNITS.md` become a help topic; why a unit is declared where it is stays in
+`UNITS.md`. Put each split to the user with the rest of the list.
 
 ### Where defects and future work live
 
@@ -186,14 +231,14 @@ what is next, `question` for a decision deferred until someone can make it.
 Labels add: work that is wanted but waits on a decision is `enhancement`
 *and* `question`, and answering it removes only `question`.
 
-**Without a reachable tracker, fall back** to `docs/DEFECTS.md` (what is wrong
-now) and `docs/ROADMAP.md` (what to do next, pointing at defects rather than
+**Without a reachable tracker, fall back** to `<docs>/DEFECTS.md` (what is wrong
+now) and `<docs>/ROADMAP.md` (what to do next, pointing at defects rather than
 restating them). Pick one convention per project; the pointer lines below name
 it.
 
 Two things stay in documents either way:
 
-- **Ordering.** Issues are flat. A short `docs/ROADMAP.md` — or a milestone —
+- **Ordering.** Issues are flat. A short `<docs>/ROADMAP.md` — or a milestone —
   holds the sequence: issue numbers with short titles under `Next`, in the
   order they get picked up — each with any small issue that rides along in
   its PR indented beneath it — and optionally the open `question` issues
@@ -339,6 +384,11 @@ Rules and their tiers: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - **Before planning what comes next** — run `plan-next`. It brings
   `docs/ROADMAP.md` up to date with the tracker and puts the order to the user.
 ```
+
+Write the paths the project uses: with `pkgdown/`, the architecture link is
+`pkgdown/assets/ARCHITECTURE.md` (relative to the agent file, so
+`../pkgdown/assets/ARCHITECTURE.md` from `.claude/CLAUDE.md`), while the review
+search stays on `docs/review-*.md`.
 
 Without a tracker, the defect line reads *"When recording a defect —
 `docs/DEFECTS.md`, never `ARCHITECTURE.md`"* instead.
