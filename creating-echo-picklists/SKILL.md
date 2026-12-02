@@ -3,7 +3,7 @@ name: creating-echo-picklists
 description: Reference for designing Echo 525 liquid handler methods and Echo Cherry Pick picklists — instrument transfer limits, which bound constrains which end of a transfer, source-plate/calibration selection by fluid composition, source-well selector notation, and the picklist CSV header. Use when the user asks to design a method for an Echo 525, create or format a picklist for the Echo, choose a source plate type or calibration code, or troubleshoot Echo transfer volumes, dead volume, or well notation.
 metadata:
   author: Eric Hunt
-  version: "1.0"
+  version: "1.1"
   summary: Designing Echo 525 liquid handler methods and formatting Cherry Pick picklists
 license: MIT
 ---
@@ -58,7 +58,11 @@ Compatible source plates for the Echo 525:
 
 The stated 20 µL minimum for a 384PP is the clearest case: at that fill the acoustic survey frequently fails, because the depth determination is not accurate enough near the floor of the well. A well filled to the "minimum" is therefore a well the instrument may refuse to survey. Plan against the actual figures by default, and express the difference as an inward **margin** on the vendor specification (`c(4, 3)` µL on a 384PP resolves 20–65 to 24–62) rather than as a second set of absolute volumes — a margin is inward by construction, so "empirical is never more permissive than spec" stays true without anyone checking it.
 
-The 384PP Plus plate is the preferred general-purpose source plate; the 384PP plate may compromise accuracy/precision for some fluid types and destination plates. 384PP Plus and the Echo Qualified Reservoir are Echo 525-only (not compatible with other Echo models). Beckman Coulter recommends 384PP Plus over 384PP for 1536-well destination targets.
+The 384PP Plus plate is the preferred general-purpose source plate; the 384PP plate may compromise accuracy/precision for some fluid types and destination plates. 384PP Plus, 384LDV Plus and the Echo Qualified Reservoir are Echo 525-only (not compatible with other Echo models). Beckman Coulter recommends 384PP Plus over 384PP for 1536-well destination targets.
+
+**The Echo 650's 384LDV is a different plate.** The 384LDV Plus is the carboxyl-coated LDV plate (001-13070), and only the 525 takes it. The 650/655 takes an uncoated COC plate also sold as 384LDV (001-12782, among others), with its own working range of 2.5–14 µL depending on fluid, and the 525 does not take that one. So on a 525, `384LDV` in a calibration code always means the 384LDV Plus. This skill documents the 525 only: do not carry its LDV volumes or calibration codes to a 650, whose 384LDV calibrations are not covered here.
+
+Source: Beckman Coulter, _Echo Qualified Consumables_ brochure (2023-GBL-EN-103502-V2) — the compatibility table on p. 4 ticks the coated plates for the 525 only and the plain 384LDV for the 650/655 only; part numbers on pp. 6 and 11. beckman.com's microplate finder agreed as of 2026-10-28.
 
 ### Calibration (_Source Plate Type_) selection
 
@@ -72,6 +76,8 @@ Prefix by plate, suffix by fluid composition:
 | 384PP Plus Plate         | `384PP_Plus_AQ` |
 | 384LDV Plus Plate        | `384LDV_AQ`     |
 | Echo Qualified Reservoir | `6RES_AQ`       |
+
+The `384LDV_AQ` prefix names the 384LDV Plus: the calibration code drops the `Plus` that the 384PP Plus keeps.
 
 | Suffix    | 384PP     | 384PP Plus                 | 384LDV Plus    | Reservoir                  |
 | --------- | --------- | -------------------------- | -------------- | -------------------------- |
