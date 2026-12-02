@@ -121,6 +121,10 @@ where there is none — and **the public surface**:
 | Service | route table, OpenAPI/proto schema, migrations |
 | CLI | subcommands, flags, config keys |
 
+Intent and contract material also lives in the reference that ships with the
+code — roxygen in `R/` and `man/`, docstrings, API docs. Read it alongside the
+documents, for 2a and 2f.
+
 With no intent document, compare the code against the README, docstrings and
 commit messages, and note the absence as a finding.
 
@@ -279,6 +283,13 @@ wc -l <intent docs>
 - **A rule in the wrong document.** A past-tense sentence that would still
   change someone's behaviour tomorrow — "we moved X out; do not move it back",
   in a changelog or a roadmap's shipped list — is a rule filed as history.
+  So is anything filed for the wrong reader. A name, string or table shape a
+  caller types — a condition class, a unit string, a contract's columns —
+  that lives only in a repository document describes the trunk, not the
+  release installed: it belongs in shipped reference (a help topic, a
+  docstring). Reasoning about internals inside a help topic puts developer
+  notes in front of every user: it belongs in a document. Name the move, or
+  the split where one document has both readers.
 - **A rule stated twice.** The likeliest copies are in the agent file, and in
   the tier definitions. Two copies of a rule will disagree; report the second.
 - **Dead pointers and orphans.** A pointer to something absent, or a document
