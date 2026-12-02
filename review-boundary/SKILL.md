@@ -3,7 +3,7 @@ name: review-boundary
 description: Read-only review of a completed phase of work before it merges — inventory the decisions made without asking, find where the design acquired tension, and hand back a short report to discuss. Scales from a routine drift check to putting the architecture document itself on the table. Use at the end of a phase or refactor, before opening a PR, when asked to be critical of a design, or when asked to review what a stretch of work decided rather than what it changed. Produces a report, committed on the branch and removed before the merge, and changes nothing it reviews. Pairs with set-foundation, which lays down the tiered rules this review checks against, and plan-next, which acts on the roadmap findings at the start of the next phase.
 metadata:
   author: Eric Hunt
-  version: "1.6"
+  version: "1.7"
   summary: Read-only review at a phase boundary - what was decided without asking, and where the design strained
 license: MIT
 ---
@@ -95,16 +95,21 @@ the last merge commit. If it is not obvious, ask.
 **Do not assume the file names:**
 
 ```bash
-ls AGENTS.md CLAUDE.md README* CONTRIBUTING* 2>/dev/null
-ls docs/ doc/ adr/ docs/adr/ rfcs/ design/ 2>/dev/null
+ls AGENTS.md CLAUDE.md .claude/CLAUDE.md README* CONTRIBUTING* 2>/dev/null
+ls docs/ doc/ adr/ docs/adr/ rfcs/ design/ pkgdown/assets/ 2>/dev/null
 ```
+
+A project with a `pkgdown/` directory keeps its documents in
+`pkgdown/assets/`, because pkgdown builds its site into `docs/`, and may keep
+its agent file at `.claude/CLAUDE.md`. Its `docs/` holds the built site and
+review reports, nothing to review against.
 
 You are looking for **the intent documents** (architecture notes, ADRs, the
 agent instruction file), **the rules** (prohibitions, standing invariants —
 tiered `foundational` / `in question` / `contract` if the project uses
 `set-foundation`), **where defects and future work live** — the issue
-tracker (`gh issue list --state all`), or `docs/DEFECTS.md` and
-`docs/ROADMAP.md` where there is none — and **the public surface**:
+tracker (`gh issue list --state all`), or `DEFECTS.md` and `ROADMAP.md`
+where there is none — and **the public surface**:
 
 | Project shape | Diff this |
 | --- | --- |
