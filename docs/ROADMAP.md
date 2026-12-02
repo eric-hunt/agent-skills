@@ -5,8 +5,7 @@ _The order open issues get picked up in. Each issue holds its own detail;
 
 ## Next
 
-1. [#30](https://github.com/eric-hunt/agent-skills/issues/30) — creating-echo-picklists: the 384LDV Plus is 525-only, and the 650's 384LDV is a different plate
-2. [#19](https://github.com/eric-hunt/agent-skills/issues/19) — review-boundary: a script for the opening inventory
+1. [#19](https://github.com/eric-hunt/agent-skills/issues/19) — review-boundary: a script for the opening inventory
    - with [#20](https://github.com/eric-hunt/agent-skills/issues/20) — trial running review-boundary in a forked context
 
 ## Open questions
