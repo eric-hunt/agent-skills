@@ -3,7 +3,7 @@ name: set-foundation
 description: Lay down a project's groundwork documents — the architecture notes, invariants, and contracts — and mark each rule as foundational, in question, or a loose contract. Works on a new project before there is code, and on a running one by recovering the architecture the code already implements and putting it to the user. Use when starting a project, when a project has no architecture document, when the existing documents are not trusted, or when asked what this project's actual rules are. Runs as a conversation; writes documents only once the user has agreed to them. Pairs with review-boundary, which checks each phase of work against the tiers this lays down, and plan-next, which keeps the roadmap this sets up in step with the tracker.
 metadata:
   author: Eric Hunt
-  version: "1.8"
+  version: "1.9"
   summary: Lays a project's groundwork documents and tiers each rule foundational, in question, or contract
 license: MIT
 ---
@@ -241,22 +241,31 @@ Two things stay in documents either way:
 - **Ordering.** Issues are flat. A short `<docs>/ROADMAP.md` — or a milestone —
   holds the sequence: issue numbers with short titles under `Next`, in the
   order they get picked up — each with any small issue that rides along in
-  its PR indented beneath it — and optionally the open `question` issues
-  under `Open questions`. Nothing else: an issue that fits nowhere yet stays
-  in the tracker. Questions are the issues nobody is working
-  on, so they are the ones forgotten; listing them in the file read at
-  planning time brings them up without a `gh issue list --label question`.
+  its PR indented beneath it — the open `question` issues under
+  `Open questions`, and every other open issue under `Shelved`, so the file
+  shows the whole open set. Questions are the issues nobody is working on, so
+  they are the ones forgotten; listing them in the file read at planning time
+  brings them up without a `gh issue list --label question`. `plan-next` keeps
+  the file in step with the tracker and sets the format of each line.
 
   ```markdown
   ## Next
 
-  1. #38 — `sync --dry-run`
-     - with #56 — `--dry-run` is missing from the README
-  2. #41 — the config loader ignores `XDG_CONFIG_HOME`
+  1. [#38](https://github.com/owner/repo/issues/38) — `sync --dry-run`
+     - with [#56](https://github.com/owner/repo/issues/56) — `--dry-run` is missing from the README
+  2. [#41](https://github.com/owner/repo/issues/41) — the config loader ignores `XDG_CONFIG_HOME`
 
   ## Open questions
 
-  - #35 — should `sync` delete files missing at the source?
+  Questions nobody has to answer yet — labelled `question`.
+
+  - [#35](https://github.com/owner/repo/issues/35) — should `sync` delete files missing at the source?
+
+  ## Shelved
+
+  Open issues not in the current order: set aside, or blocked elsewhere.
+
+  - [#55](https://github.com/owner/repo/issues/55) — the progress bar flickers on resize
   ```
 - **A deliberate, bounded limitation is not a task.** "Timestamps compare to
   the second, so two writes in the same second look unchanged" belongs in the
