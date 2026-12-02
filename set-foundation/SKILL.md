@@ -92,7 +92,10 @@ git log --format='%s' | sed 's/:.*//' | sort | uniq -c | sort -rn | head -20
 ```
 
 Then read the public surface and the tests. A rule with a test that goes red
-is a rule the project means; a rule only in a comment is a preference.
+is a rule the project means; a rule only in a comment is a preference. Read
+the reference that ships with the code too — R's roxygen in `R/` and `man/`,
+docstrings, API docs: a contract a caller relies on is often written down only
+there.
 
 ### B2. Find the gap in both directions
 
@@ -184,6 +187,28 @@ rule. Two copies of a rule will disagree.
 
 Do not create a document to hold the history of the rules. Git is that
 document.
+
+### Who reads it decides what it is
+
+Before writing a document, or keeping one you recovered, ask who reads it and
+for what:
+
+- **A name, string or table shape a caller types in their own code** — a
+  condition or error class, a unit string, a contract's required columns — is
+  reference that ships with the code: a help topic (roxygen, in R), a
+  docstring, the API docs. A copy kept only in the repository describes the
+  trunk, not the release the caller installed, and can name what their
+  version lacks.
+- **Prose a reader learns the project from**, walking through code that runs,
+  is a vignette or tutorial, where the project has them.
+- **How the project is built and maintained, or what its dependencies do** —
+  the architecture, the roadmap, notes on testing or a vendor's format,
+  verified facts — is a document in `<docs>`.
+
+**A document with two readers is split**: the caller's vocabulary goes to the
+help topic, and the reasoning stays a document. The unit strings in
+`UNITS.md` become a help topic; why a unit is declared where it is stays in
+`UNITS.md`. Put each split to the user with the rest of the list.
 
 ### Where defects and future work live
 
