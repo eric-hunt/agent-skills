@@ -3,7 +3,7 @@ name: plan-next
 description: Decide what comes next at the start of a phase — bring ROADMAP.md up to date with the issue tracker since the roadmap was last touched, then put the order to the user. Use on the trunk after a merge, before starting new work, when asked what to work on next, or when review-boundary reports a stale roadmap. Proposes first; writes ROADMAP.md only once the user has agreed the order, and changes nothing in the tracker. Pairs with set-foundation, which lays down the tracking convention, and review-boundary, which checks the end of a phase.
 metadata:
   author: Eric Hunt
-  version: "1.7"
+  version: "1.8"
   summary: Start-of-phase planning — reconcile ROADMAP.md with the tracker, then agree what comes next
 license: MIT
 ---
@@ -123,9 +123,12 @@ Match numbers by reading the lists, not by grep: `core#16` is another
 repository's issue, not this one's #16.
 
 Match sections by **role**, not heading: the list that holds the order is
-`Next`, the one that holds deferred questions is `Open questions`, whatever
-the file calls them. A list with neither role — items blocked elsewhere, say
-— is kept and reconciled the same way, by each issue's state.
+`Next`, the one that holds deferred questions is `Open questions`, and the one
+that holds every other open issue — set aside, or blocked elsewhere — is
+`Shelved`, whatever the file calls them. Every open issue belongs on exactly
+one of them, or rides under an item in `Next`, so the roadmap shows the whole
+open set without a trip to the tracker. A roadmap with no `Shelved` list gets
+one the first time something goes there.
 
 | Saw | Is |
 | --- | --- |
@@ -133,11 +136,12 @@ the file calls them. A list with neither role — items blocked elsewhere, say
 | An open `question` issue not on `Open questions` | **Obvious** — add it |
 | An `enhancement` with a milestone, not in `Next` | Scheduled somewhere, missing here — place it |
 | An issue on `Open questions` not labelled `question` | Decided, or never a question. Moving it off is **obvious** where the issue records the decision; its place in `Next` is a proposal. An issue still labelled `question` *and* `enhancement` stays on `Open questions`, not in `Next` |
-| An open `bug` or `enhancement` not in `Next` | A candidate, not an error. `Next` is an order, not a backlog |
+| An open issue on no list | **Obvious** — put it on `Shelved`. Placing a `bug` or `enhancement` in `Next` instead is a proposal |
+| An issue on `Shelved` | A candidate each phase, not an error. `Next` is an order, not a backlog; `Shelved` is where the rest of the backlog is visible |
 | An open issue small enough that a `Next` item's PR would naturally take it along | A **rider**: propose it indented directly under that item, `with #N`, and give the reason: what the host's body says it touches that the rider needs (a file it edits, a document it rewrites or condenses, a breaking release it ships in). The test is the shared PR, not a matching filename; the evidence is the host's body, in `detail`, not a guess at its scope. It lands with its host or comes back as a candidate. One that fits with nothing stays in the tracker. "Fix it first" inside one PR is still a rider: the order of commits in a PR is not a roadmap order |
 | A rider whose host has closed | Closed with it: **obvious**, drop it. Still open: missed the PR; a candidate again |
 | An open `bug` or `enhancement` that cannot start until a choice it lays out is made ("decide before implementing") | A question in practice. Under `Decide`: answer it now (with the issue's recommendation, if it gives one), or add `question` beside its label and put it on `Open questions`. Add, do not swap: `enhancement` keeps saying the work is wanted, and it returns as a candidate once the answer takes `question` off |
-| A listed item blocked on another repository | Check that issue's state (`gh issue view <n> -R <owner/repo>`). A closed blocker unblocks it |
+| A listed item blocked on another repository | Check that issue's state (`gh issue view <n> -R <owner/repo>`). A closed blocker unblocks it. On `Shelved`, the line names its blocker, so the next phase can check it the same way |
 | A short title that no longer matches its issue | Only if the issue's **scope** changed. A paraphrase is the point of a short title |
 
 `gh issue view <n>` shows `blocked-by:` and `blocking:`. An item does not go
@@ -162,16 +166,18 @@ Bring the obvious fixes as done-on-agreement, and the judgement as proposals.
 **Every issue in the digest's `updated` and `open` sections gets a line**
 (without the script: the since-list, and each open issue not on the roadmap),
 with a reason: a position in `Next`, a rider on a `Next` item, a place on
-`Open questions`, dropped, left off, or a question under `Decide`. Left off is a real answer — `Next` is
-not a backlog — but it is stated, not implied by silence; several left off for
-one reason can share a line. An updated issue that changed nothing goes under
+`Open questions` or `Shelved`, dropped, or a question under `Decide`.
+Shelved is a real answer — `Next` is not a backlog — but it is stated, not
+implied by silence, and it lands on the page; several shelved for one reason
+can share a line. An updated issue that changed nothing goes under
 `unchanged`, so the count still adds up.
 
 The proposal is read rendered, so write it as markdown, not in a code fence,
 and do not lean on spacing: aligned columns collapse, and lines not in a list
 run together into one paragraph. Each list gets a heading, and what `Next`
-drops or leaves off goes under subheadings of its own; every line under a
-heading is a list item, and a rider is a nested item under its host.
+drops goes under a subheading of its own; every line under a
+heading is a list item, and a rider is a nested item under its host. An
+issue `Next` lets go of that is still open goes to `Shelved`.
 `Unchanged` comes first, out of the way, and `Decide` last, where the user
 acts on it. Link each issue number to its issue
 (`https://github.com/<tracker>/issues/<n>`, the digest's `tracker:` line;
@@ -194,13 +200,13 @@ reason after a dash in italics:
 
 - [#44](https://github.com/owner/repo/issues/44) — _closed by #50_
 
-#### Left off
-
-- [#55](https://github.com/owner/repo/issues/55) — _cosmetic; nothing waits on it_
-
 ### Open questions
 
 - [#53](https://github.com/owner/repo/issues/53) **should sync follow symlinks?** — _new_
+
+### Shelved
+
+- [#55](https://github.com/owner/repo/issues/55) **progress bar flickers on resize** — _new; cosmetic, nothing waits on it_
 
 ### Decide
 
@@ -232,32 +238,59 @@ made.
 - **Raise an open question only with evidence** that the last phase
   changed its answer. Re-asking every question every phase trains the user to
   skip the list.
-- **Do not grow `Next` to hold every open issue.** An issue off the list is not
-  lost; it is in the tracker.
+- **Do not grow `Next` to hold every open issue.** An issue off it is not
+  lost; it is on `Shelved`.
 - **Three decisions is a lot.** If there are more, sort harder.
 
 ## Step 5 — Write it
 
 Only once the user has agreed the order. Keep the file's existing shape and
 headings; a list left empty keeps its heading and says so ("None open."). With
-no file, the shape is two lists of issue numbers with short titles — riders
-indented under their host — and nothing else:
+no file, the shape is three lists of issues — `Next`, `Open questions`,
+`Shelved` — and nothing else:
 
 ```markdown
 # Roadmap
 
-_The order open issues get picked up in. `gh issue list` is the full set._
+_The order open issues get picked up in. Each issue holds its own detail;
+`gh issue list` is the full set. What shipped is [NEWS.md](../NEWS.md)._
 
 ## Next
 
-1. #38 — `sync --dry-run`
-   - with #56 — `--dry-run` is missing from the README
-2. #41 — the config loader ignores `XDG_CONFIG_HOME`
+1. [#38](https://github.com/owner/repo/issues/38) — `sync --dry-run`
+   - with [#56](https://github.com/owner/repo/issues/56) — `--dry-run` is missing from the README
+2. [#41](https://github.com/owner/repo/issues/41) — the config loader ignores `XDG_CONFIG_HOME`
 
 ## Open questions
 
-- #53 — should `sync` follow symlinks?
+Questions nobody has to answer yet — labelled `question`.
+
+- [#53](https://github.com/owner/repo/issues/53) — should `sync` follow symlinks?
+
+## Shelved
+
+Open issues not in the current order: set aside, or blocked elsewhere.
+
+- [#55](https://github.com/owner/repo/issues/55) — the progress bar flickers on resize
+- [#49](https://github.com/owner/repo/issues/49) — watch mode; blocked on [owner/notify#12](https://github.com/owner/notify/issues/12)
 ```
+
+Each line, in a new file and in every line written into an existing one:
+
+- **The intro** under the title says what the order is, that each issue holds
+  its own detail, and that `gh issue list` is the full set, and links
+  `NEWS.md` for what shipped where the project has one (the path relative to
+  `ROADMAP.md`).
+- **Each issue number links to its issue** — the digest's `tracker:` line —
+  and `owner/repo#N` links into that repository's tracker.
+- **A dash, then a plain description.** No bold and no italics: those are for
+  the proposal, which the user reads once; the roadmap is read every phase.
+- **A constraint follows the description**, after a semicolon — "blocked on
+  …", "once …" — where the line would mislead without it. An item on
+  `Shelved` that is blocked elsewhere always names its blocker.
+- **A rider nests under its host**, `with #N`.
+- **`Open questions` and `Shelved` open with one line** saying what belongs
+  there. `Next` needs none.
 
 **Where it lands**, unless the project's agent file says otherwise:
 
