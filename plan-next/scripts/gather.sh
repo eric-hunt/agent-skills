@@ -39,8 +39,12 @@ done
 command -v jq >/dev/null || { echo "gather.sh needs jq" >&2; exit 2; }
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-roadmap=docs/ROADMAP.md
-defects=docs/DEFECTS.md
+# pkgdown builds its site into docs/, so a project with pkgdown/ keeps its
+# documents in pkgdown/assets/. Review reports stay in docs/ either way.
+docs=docs
+[[ -d pkgdown ]] && docs=pkgdown/assets
+roadmap=$docs/ROADMAP.md
+defects=$docs/DEFECTS.md
 
 section() { printf '\n== %s\n' "$1"; }
 

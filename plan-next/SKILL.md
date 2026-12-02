@@ -1,9 +1,9 @@
 ---
 name: plan-next
-description: Decide what comes next at the start of a phase — bring docs/ROADMAP.md up to date with the issue tracker since the roadmap was last touched, then put the order to the user. Use on the trunk after a merge, before starting new work, when asked what to work on next, or when review-boundary reports a stale roadmap. Proposes first; writes ROADMAP.md only once the user has agreed the order, and changes nothing in the tracker. Pairs with set-foundation, which lays down the tracking convention, and review-boundary, which checks the end of a phase.
+description: Decide what comes next at the start of a phase — bring ROADMAP.md up to date with the issue tracker since the roadmap was last touched, then put the order to the user. Use on the trunk after a merge, before starting new work, when asked what to work on next, or when review-boundary reports a stale roadmap. Proposes first; writes ROADMAP.md only once the user has agreed the order, and changes nothing in the tracker. Pairs with set-foundation, which lays down the tracking convention, and review-boundary, which checks the end of a phase.
 metadata:
   author: Eric Hunt
-  version: "1.6"
+  version: "1.7"
   summary: Start-of-phase planning — reconcile ROADMAP.md with the tracker, then agree what comes next
 license: MIT
 ---
@@ -11,7 +11,7 @@ license: MIT
 # Plan what comes next
 
 An issue tracker is flat, so the order work is picked up in lives in a short
-`docs/ROADMAP.md`. That list is a copy of tracker state, and a copy goes stale
+`ROADMAP.md`. That list is a copy of tracker state, and a copy goes stale
 between phases: issues close with the PRs that fixed them, new ones are opened
 on the way, a question gets answered in passing. Nobody notices a stale `Next`
 until they pick up a closed item, and nobody ever notices a stale
@@ -21,6 +21,17 @@ until they pick up a closed item, and nobody ever notices a stale
 closed items off, new questions on — takes a minute. The half worth running
 for is the judgement: where the new work goes, and whether the last phase
 changed what should come first.
+
+**Where the documents are.** `ARCHITECTURE.md`, `ROADMAP.md`, `DEFECTS.md`
+and the topic documents beside them live in `docs/` — or in `pkgdown/assets/`
+when the project has a `pkgdown/` directory, because pkgdown builds its site
+into `docs/`. Below, `<docs>` is whichever applies. A review report stays in
+`docs/` either way. The agent file is `AGENTS.md` or `CLAUDE.md` at the root,
+or `.claude/CLAUDE.md`, where a pkgdown project keeps it off the site.
+
+```bash
+docs=docs; [ -d pkgdown ] && docs=pkgdown/assets
+```
 
 ## Gathering in one pass
 
@@ -46,7 +57,7 @@ where the script cannot run, and the way to look closer at an issue.
 ```bash
 git switch <trunk> && git pull --ff-only     # usually main
 gh repo view --json nameWithOwner 2>/dev/null   # a reachable tracker
-ls docs/ROADMAP.md docs/DEFECTS.md 2>/dev/null
+ls $docs/ROADMAP.md $docs/DEFECTS.md 2>/dev/null
 ```
 
 A checkout behind its remote reconciles the wrong file. The first row that
@@ -65,7 +76,7 @@ Anchor on `ROADMAP.md`'s own last commit. Not the last review: a review report
 is deleted before its merge.
 
 ```bash
-since=$(git log -1 --format=%cI -- docs/ROADMAP.md)
+since=$(git log -1 --format=%cI -- "$docs/ROADMAP.md")
 
 # issues opened, closed, relabelled or edited since
 gh issue list --state all --limit 500 --search "updated:>$since" \
