@@ -205,6 +205,11 @@ for what:
   the architecture, the roadmap, notes on testing or a vendor's format,
   verified facts — is a document in `<docs>`.
 
+In an R package with pkgdown, the three land as roxygen help topics in `man/`,
+which become the site's reference index; vignettes in `vignettes/`, which
+become its articles; and documents in `pkgdown/assets/`, which pkgdown copies
+to the site unrendered, out of the reference index and away from the caller.
+
 **A document with two readers is split**: the caller's vocabulary goes to the
 help topic, and the reasoning stays a document. The unit strings in
 `UNITS.md` become a help topic; why a unit is declared where it is stays in
