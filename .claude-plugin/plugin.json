@@ -1,0 +1,12 @@
+{
+  "name": "codessence",
+  "description": "As your project evolves, Codessence helps Claude Code maintain architectural integrity, respect established boundaries, and plan future work while preserving what matters: your original intent. Lay down tiered architectural rules, check each design phase against them, and keep the roadmap on the happy path.",
+  "author": {
+    "name": "Eric Hunt"
+  },
+  "homepage": "https://github.com/eric-hunt/agent-skills",
+  "repository": "https://github.com/eric-hunt/agent-skills",
+  "license": "MIT",
+  "keywords": ["architecture", "review", "roadmap", "planning"],
+  "skills": ["./set-foundation", "./review-boundary", "./plan-next"]
+}
