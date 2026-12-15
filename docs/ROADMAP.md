@@ -5,14 +5,12 @@ _The order open issues get picked up in. Each issue holds its own detail;
 
 ## Next
 
-1. [#19](https://github.com/eric-hunt/agent-skills/issues/19) — review-boundary: a script for the opening inventory
-   - with [#20](https://github.com/eric-hunt/agent-skills/issues/20) — trial running review-boundary in a forked context
+1. [#17](https://github.com/eric-hunt/agent-skills/issues/17) — package set-foundation, review-boundary and plan-next as one plugin, with their agents
 
 ## Open questions
 
 Questions nobody has to answer yet — labelled `question`.
 
-- [#17](https://github.com/eric-hunt/agent-skills/issues/17) — package set-foundation, review-boundary and plan-next as one plugin?
 - [#33](https://github.com/eric-hunt/agent-skills/issues/33) — keep the order in a project board instead of `ROADMAP.md`?
 
 ## Shelved
