@@ -5,7 +5,7 @@ _The order open issues get picked up in. Each issue holds its own detail;
 
 ## Next
 
-1. [#17](https://github.com/eric-hunt/agent-skills/issues/17) — package set-foundation, review-boundary and plan-next as one plugin, with their agents
+None open.
 
 ## Open questions
 
