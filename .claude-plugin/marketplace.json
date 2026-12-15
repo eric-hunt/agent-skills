@@ -1,0 +1,14 @@
+{
+  "name": "codessence",
+  "owner": {
+    "name": "Eric Hunt"
+  },
+  "description": "Eric Hunt's Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "codessence",
+      "source": "./",
+      "description": "Tiered architecture rules, phase-boundary review and roadmap planning, as three skills and two read-only agents."
+    }
+  ]
+}

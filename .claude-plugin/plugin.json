@@ -1,0 +1,12 @@
+{
+  "name": "codessence",
+  "description": "Keep a project's rules, review and plan honest across phases: set-foundation lays down tiered architecture rules, review-boundary checks each phase against them, and plan-next keeps the roadmap in step with the tracker.",
+  "author": {
+    "name": "Eric Hunt"
+  },
+  "homepage": "https://github.com/eric-hunt/agent-skills",
+  "repository": "https://github.com/eric-hunt/agent-skills",
+  "license": "MIT",
+  "keywords": ["architecture", "review", "roadmap", "planning"],
+  "skills": ["./set-foundation", "./review-boundary", "./plan-next"]
+}
