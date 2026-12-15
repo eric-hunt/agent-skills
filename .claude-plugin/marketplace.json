@@ -8,7 +8,7 @@
     {
       "name": "codessence",
       "source": "./",
-      "description": "Tiered architecture rules, phase-boundary review and roadmap planning, as three skills and two read-only agents."
+      "description": "A Claude Code plugin for preserving project intent throughout your code's evolution. Establish foundations, detect architectural drift, and plan coherent next steps."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "codessence",
-  "description": "Keep a project's rules, review and plan honest across phases: set-foundation lays down tiered architecture rules, review-boundary checks each phase against them, and plan-next keeps the roadmap in step with the tracker.",
+  "description": "As your project evolves, Codessence helps Claude Code maintain architectural integrity, respect established boundaries, and plan future work while preserving what matters: your original intent. Lay down tiered architectural rules, check each design phase against them, and keep the roadmap on the happy path.",
   "author": {
     "name": "Eric Hunt"
   },
