@@ -3,7 +3,7 @@ name: review-boundary
 description: Read-only review of a completed phase of work before it merges — inventory the decisions made without asking, find where the design acquired tension, and hand back a short report to discuss. Scales from a routine drift check to putting the architecture document itself on the table. Use at the end of a phase or refactor, before opening a PR, when asked to be critical of a design, or when asked to review what a stretch of work decided rather than what it changed. Produces a report, committed on the branch and removed before the merge, and changes nothing it reviews. Pairs with set-foundation, which lays down the tiered rules this review checks against, and plan-next, which acts on the roadmap findings at the start of the next phase.
 metadata:
   author: Eric Hunt
-  version: "1.8"
+  version: "1.9"
   summary: Read-only review at a phase boundary - what was decided without asking, and where the design strained
 license: MIT
 ---
@@ -49,6 +49,15 @@ No edits to the code or documents under review, no fixes, no PR. A review that
 fixes things on the way through fuses finding and fix, and the user never gets
 the choice this review exists to give them. Fixes come after the user has read
 the report.
+
+**It runs well in a fresh agent**, and that is often the better place for it:
+a reviewer that did not write the work is not marking its own, and its
+reading stays out of the working session. It sees only the repository, so
+anything agreed in conversation comes back as `(inferred)`. That is the cheap
+error: the session that asked for the review knows what was agreed and drops
+those before the user reads the report. The fresh agent returns the report;
+the session that asked commits it. Depth 3 still needs the user's ask, passed
+along with the base.
 
 Working notes and grep output go in one gitignored scratch path; nominate it up
 front:
