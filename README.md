@@ -12,11 +12,12 @@ its own, in any agent that reads skills.
 
 ## The codessence plugin, for Claude Code
 
+Codessence keeps a project's original intent intact as the code evolves.
 `set-foundation`, `review-boundary` and `plan-next` share one set of
-documents: the first lays down the rules and the roadmap, the second checks
-each phase against them, and the third keeps the roadmap in step. In Claude
-Code they install together as the `codessence` plugin, with two read-only
-agents:
+documents: the first lays down tiered architecture rules and the roadmap, the
+second checks each phase against those rules for drift, and the third plans
+the next steps in step with the tracker. In Claude Code they install together
+as the `codessence` plugin, with two read-only agents:
 
 - **`plan-next`** runs the planning skill and returns its proposal, without
   writing the roadmap or touching the tracker.
